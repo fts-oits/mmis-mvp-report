@@ -227,6 +227,157 @@
         
         .comparison-table th { background: var(--gray-100); }
         .comparison-table td { vertical-align: top; }
+
+        .diagram-container {
+            position: relative;
+            overflow: hidden;
+            background: white;
+            border-radius: 16px;
+            border: 2px solid var(--gray-200);
+        }
+
+        .diagram-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+            cursor: zoom-in;
+        }
+
+        .diagram-controls {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+            background: white;
+            padding: 8px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .diagram-controls button {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            font-size: 16px;
+        }
+
+        .diagram-controls button:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .diagram-controls button:active {
+            transform: scale(0.95);
+        }
+
+        .diagram-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .diagram-modal.active {
+            display: flex;
+        }
+
+        .diagram-modal-content {
+            max-width: 95vw;
+            max-height: 90vh;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .diagram-modal-header {
+            padding: 16px 24px;
+            background: var(--navy);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .diagram-modal-body {
+            flex: 1;
+            overflow: auto;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .diagram-modal-body img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .diagram-modal-footer {
+            padding: 16px 24px;
+            background: var(--gray-100);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .diagram-modal-footer button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .diagram-modal-footer .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .diagram-modal-footer .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .diagram-modal-footer .btn-secondary {
+            background: white;
+            color: var(--gray-700);
+            border: 1px solid var(--gray-300);
+        }
+
+        .diagram-modal-footer .btn-secondary:hover {
+            background: var(--gray-100);
+        }
+
+        .zoom-level {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-700);
+            min-width: 60px;
+            text-align: center;
+        }
     </style>
 
 </head>
@@ -264,6 +415,10 @@
             <div class="nav-section-title">Architecture</div>
             <a href="#user-roles"><i class="fas fa-users"></i> User Roles & RBAC</a>
             <a href="#system-architecture"><i class="fas fa-sitemap"></i> System Architecture</a>
+            <a href="#multi-tenant"><i class="fas fa-building"></i> Multi-Tenant</a>
+            <a href="#cross-platform"><i class="fas fa-mobile-alt"></i> Cross-Platform</a>
+            <a href="#security"><i class="fas fa-shield-alt"></i> Security</a>
+            <a href="#ai-ml"><i class="fas fa-brain"></i> AI/ML Features</a>
             <a href="#core-modules"><i class="fas fa-cubes"></i> 13 Core Modules</a>
         </div>
         
@@ -1295,7 +1450,12 @@
                         </div>
                         <span class="text-white/60 text-sm ml-4">Dashboard - Main Console with BI Analytics</span>
                     </div>
-                    <div class="p-6">
+                    <div class="p-6 relative">
+                        <div class="diagram-controls">
+                            <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                            <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                        </div>
                         <img src="UI/Dashboard.png" alt="MMIS Dashboard" class="screenshot-img mb-6"/>
                         <div class="grid md:grid-cols-3 gap-6">
                             <div class="p-4 bg-gray-50 rounded-xl">
@@ -1324,7 +1484,12 @@
                         </div>
                         <span class="text-white/60 text-sm ml-4">Financials - Business Financials & Net Profit Tracking</span>
                     </div>
-                    <div class="p-6">
+                    <div class="p-6 relative">
+                        <div class="diagram-controls">
+                            <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                            <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                        </div>
                         <img src="UI/MMIS-Market-Management-System-03-02-2026_04_40_PM.png" alt="Financials Dashboard" class="screenshot-img mb-6"/>
                         <div class="grid md:grid-cols-3 gap-6">
                             <div class="p-4 bg-gray-50 rounded-xl">
@@ -1353,7 +1518,12 @@
                         </div>
                         <span class="text-white/60 text-sm ml-4">Order Management - Incoming Orders & Fulfillment</span>
                     </div>
-                    <div class="p-6">
+                    <div class="p-6 relative">
+                        <div class="diagram-controls">
+                            <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                            <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                        </div>
                         <img src="UI/MMIS-Market-Management-System-03-02-2026_04_40_PM%20(1).png" alt="Order Management" class="screenshot-img mb-6"/>
                         <div class="grid md:grid-cols-3 gap-6">
                             <div class="p-4 bg-gray-50 rounded-xl">
@@ -1382,7 +1552,12 @@
                         </div>
                         <span class="text-white/60 text-sm ml-4">Supply Requisitions - Create Requests & Bidding System</span>
                     </div>
-                    <div class="p-6">
+                    <div class="p-6 relative">
+                        <div class="diagram-controls">
+                            <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                            <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                        </div>
                         <img src="UI/MMIS-Market-Management-System-03-02-2026_04_40_PM%20(2).png" alt="Supply Requisitions" class="screenshot-img mb-6"/>
                         <div class="grid md:grid-cols-3 gap-6">
                             <div class="p-4 bg-gray-50 rounded-xl">
@@ -1411,7 +1586,12 @@
                         </div>
                         <span class="text-white/60 text-sm ml-4">Gate Management - Vehicle Entry & Token System</span>
                     </div>
-                    <div class="p-6">
+                    <div class="p-6 relative">
+                        <div class="diagram-controls">
+                            <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                            <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                        </div>
                         <img src="UI/Gate%20management.png" alt="Gate Management" class="screenshot-img mb-6"/>
                         <div class="grid md:grid-cols-3 gap-6">
                             <div class="p-4 bg-gray-50 rounded-xl">
@@ -1440,7 +1620,12 @@
                         </div>
                         <span class="text-white/60 text-sm ml-4">Inventory Control - Stock Ledger & SKU Management</span>
                     </div>
-                    <div class="p-6">
+                    <div class="p-6 relative">
+                        <div class="diagram-controls">
+                            <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                            <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                        </div>
                         <img src="UI/Inventory%20Control.png" alt="Inventory Control" class="screenshot-img mb-6"/>
                         <div class="grid md:grid-cols-3 gap-6">
                             <div class="p-4 bg-gray-50 rounded-xl">
@@ -1469,7 +1654,12 @@
                         </div>
                         <span class="text-white/60 text-sm ml-4">Revenue Hub - Central Settlement & MFS Node Management</span>
                     </div>
-                    <div class="p-6">
+                    <div class="p-6 relative">
+                        <div class="diagram-controls">
+                            <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                            <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                        </div>
                         <img src="UI/Revenue%20Hub.png" alt="Revenue Hub" class="screenshot-img mb-6"/>
                         <div class="grid md:grid-cols-3 gap-6">
                             <div class="p-4 bg-gray-50 rounded-xl">
@@ -1498,7 +1688,12 @@
                         </div>
                         <span class="text-white/60 text-sm ml-4">KYC & Onboarding - Official Partner Onboarding</span>
                     </div>
-                    <div class="p-6">
+                    <div class="p-6 relative">
+                        <div class="diagram-controls">
+                            <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                            <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                        </div>
                         <img src="UI/KYC%20for%20Vendor%20Access.png" alt="KYC Onboarding" class="screenshot-img mb-6"/>
                         <div class="grid md:grid-cols-3 gap-6">
                             <div class="p-4 bg-gray-50 rounded-xl">
@@ -1527,7 +1722,12 @@
                         </div>
                         <span class="text-white/60 text-sm ml-4">User Onboarding - Welcome & Registration Flow</span>
                     </div>
-                    <div class="p-6">
+                    <div class="p-6 relative">
+                        <div class="diagram-controls">
+                            <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                            <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                        </div>
                         <div class="grid md:grid-cols-2 gap-6 mb-6">
                             <img src="UI/User%20Onboarding0.png" alt="User Onboarding Step 1" class="screenshot-img"/>
                             <img src="UI/User%20Onboarding1.png" alt="User Onboarding Step 2" class="screenshot-img"/>
@@ -1559,7 +1759,12 @@
                         </div>
                         <span class="text-white/60 text-sm ml-4">Security Settings - Privacy & Account Protection</span>
                     </div>
-                    <div class="p-6">
+                    <div class="p-6 relative">
+                        <div class="diagram-controls">
+                            <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                            <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                            <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                        </div>
                         <img src="UI/user%20Privacy.png" alt="Security Settings" class="screenshot-img mb-6"/>
                         <div class="grid md:grid-cols-3 gap-6">
                             <div class="p-4 bg-gray-50 rounded-xl">
@@ -1589,7 +1794,12 @@
                             </div>
                             <span class="text-white/60 text-sm ml-4">QR Ecosystem - Token Management</span>
                         </div>
-                        <div class="p-6">
+                        <div class="p-6 relative">
+                            <div class="diagram-controls">
+                                <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                                <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                                <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                            </div>
                             <img src="UI/MMIS-Market-Management-System-03-02-2026_04_40_PM%20(3).png" alt="QR Ecosystem" class="screenshot-img mb-4"/>
                             <p class="text-sm text-gray-600">QR code generation and token management for gate access and product tracking.</p>
                         </div>
@@ -1603,7 +1813,12 @@
                             </div>
                             <span class="text-white/60 text-sm ml-4">Support & Tickets - Help Desk System</span>
                         </div>
-                        <div class="p-6">
+                        <div class="p-6 relative">
+                            <div class="diagram-controls">
+                                <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                                <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                                <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                            </div>
                             <img src="UI/MMIS-Market-Management-System-03-02-2026_04_40_PM%20(4).png" alt="Support Tickets" class="screenshot-img mb-4"/>
                             <p class="text-sm text-gray-600">Ticket management system for support requests and issue tracking.</p>
                         </div>
@@ -1621,7 +1836,12 @@
                             </div>
                             <span class="text-white/60 text-sm ml-4">Product Management</span>
                         </div>
-                        <div class="p-4">
+                        <div class="p-4 relative">
+                            <div class="diagram-controls">
+                                <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                                <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                                <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                            </div>
                             <img src="UI/MMIS-Market-Management-System-03-02-2026_04_40_PM%20(5).png" alt="Product Management" class="screenshot-img mb-4"/>
                             <p class="text-sm text-gray-600">Product catalog management with categories and pricing.</p>
                         </div>
@@ -1635,7 +1855,12 @@
                             </div>
                             <span class="text-white/60 text-sm ml-4">Supplier Network</span>
                         </div>
-                        <div class="p-4">
+                        <div class="p-4 relative">
+                            <div class="diagram-controls">
+                                <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                                <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                                <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                            </div>
                             <img src="UI/MMIS-Market-Management-System-03-02-2026_04_40_PM%20(6).png" alt="Supplier Network" class="screenshot-img mb-4"/>
                             <p class="text-sm text-gray-600">Supplier directory with ratings and contact information.</p>
                         </div>
@@ -1649,7 +1874,12 @@
                             </div>
                             <span class="text-white/60 text-sm ml-4">Analytics Dashboard</span>
                         </div>
-                        <div class="p-4">
+                        <div class="p-4 relative">
+                            <div class="diagram-controls">
+                                <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                                <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                                <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                            </div>
                             <img src="UI/MMIS-Market-Management-System-03-02-2026_04_40_PM%20(7).png" alt="Analytics" class="screenshot-img mb-4"/>
                             <p class="text-sm text-gray-600">Business analytics with charts and performance metrics.</p>
                         </div>
@@ -1950,6 +2180,378 @@
                             <div class="p-4 bg-orange-50 rounded-xl">
                                 <h4 class="font-semibold text-orange-900 mb-2">IoT-to-Security-to-Notification</h4>
                                 <p class="text-sm text-orange-800">CCTV monitoring supports security operations → Sensor data feeds into system & sends notification to admin</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Architecture Diagrams -->
+                <div class="mt-12">
+                    <h3 class="font-display text-2xl font-bold mb-6">System Architecture Diagrams</h3>
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <!-- Architecture Diagram 1 -->
+                        <div class="ui-card">
+                            <div class="p-6">
+                                <h4 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                                    <i class="fas fa-sitemap text-blue-600"></i>
+                                    MMIS System Architecture - Overview
+                                </h4>
+                                <div class="diagram-container">
+                                    <div class="diagram-controls">
+                                        <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                                        <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                                        <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                                    </div>
+                                    <img src="UML/mmis%20uml%20archi01.png" alt="MMIS System Architecture - Overview" class="w-full h-auto"/>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-4">High-level system architecture showing all major components and their interactions.</p>
+                            </div>
+                        </div>
+
+                        <!-- Architecture Diagram 2 -->
+                        <div class="ui-card">
+                            <div class="p-6">
+                                <h4 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                                    <i class="fas fa-sitemap text-green-600"></i>
+                                    MMIS System Architecture - Detailed
+                                </h4>
+                                <div class="diagram-container">
+                                    <div class="diagram-controls">
+                                        <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                                        <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                                        <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                                    </div>
+                                    <img src="UML/mmis%20uml%20archi0.png" alt="MMIS System Architecture - Detailed" class="w-full h-auto"/>
+                                </div>
+                                <p class="text-sm text-gray-600 mt-4">Detailed view of system architecture with component-level breakdown and data flow.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Multi-Tenant Architecture -->
+        <section id="multi-tenant" class="py-20 px-8 bg-gray-50">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="font-display text-3xl font-bold text-gray-900 mb-6">Multi-Tenant Architecture</h2>
+                <p class="text-gray-600 mb-12 max-w-3xl">MMIS is designed with a robust multi-tenant architecture that allows multiple markets, regions, and government entities to operate independently within a unified platform.</p>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="ui-card">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                                <i class="fas fa-building text-blue-600"></i>
+                                Tenant Isolation
+                            </h3>
+                            <ul class="space-y-3 text-sm text-gray-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Complete data isolation per market/region with separate database schemas</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Independent configuration for each tenant (workflows, rules, policies)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Tenant-specific branding and customization options</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="ui-card">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                                <i class="fas fa-cogs text-purple-600"></i>
+                                Shared Infrastructure
+                            </h3>
+                            <ul class="space-y-3 text-sm text-gray-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Optimized resource utilization with shared compute and storage</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Centralized monitoring and maintenance across all tenants</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Automatic scaling based on aggregate tenant demand</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ui-card">
+                    <div class="p-6">
+                        <h3 class="font-semibold text-gray-900 mb-4">Tenant Hierarchy</h3>
+                        <div class="grid md:grid-cols-4 gap-4 text-center">
+                            <div class="p-4 bg-blue-50 rounded-xl">
+                                <div class="text-2xl font-bold text-blue-600 mb-2">National</div>
+                                <p class="text-sm text-gray-600">Government Level</p>
+                            </div>
+                            <div class="p-4 bg-indigo-50 rounded-xl">
+                                <div class="text-2xl font-bold text-indigo-600 mb-2">Regional</div>
+                                <p class="text-sm text-gray-600">Province/State</p>
+                            </div>
+                            <div class="p-4 bg-purple-50 rounded-xl">
+                                <div class="text-2xl font-bold text-purple-600 mb-2">City</div>
+                                <p class="text-sm text-gray-600">Municipality</p>
+                            </div>
+                            <div class="p-4 bg-pink-50 rounded-xl">
+                                <div class="text-2xl font-bold text-pink-600 mb-2">Market</div>
+                                <p class="text-sm text-gray-600">Individual Market</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cross-Platform Support -->
+        <section id="cross-platform" class="py-20 px-8 bg-white">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="font-display text-3xl font-bold text-gray-900 mb-6">Cross-Platform Support</h2>
+                <p class="text-gray-600 mb-12 max-w-3xl">MMIS provides a seamless experience across all platforms and devices, ensuring accessibility for all stakeholders regardless of their preferred technology.</p>
+
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <div class="ui-card">
+                        <div class="p-6 text-center">
+                            <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-desktop text-blue-600 text-2xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Web Platform</h3>
+                            <p class="text-sm text-gray-600 mb-4">Modern responsive web application built with Next.js and Tailwind CSS</p>
+                            <div class="flex flex-wrap justify-center gap-2">
+                                <span class="tag tag-blue">Chrome</span>
+                                <span class="tag tag-blue">Firefox</span>
+                                <span class="tag tag-blue">Safari</span>
+                                <span class="tag tag-blue">Edge</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ui-card">
+                        <div class="p-6 text-center">
+                            <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-mobile-alt text-green-600 text-2xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Mobile Apps</h3>
+                            <p class="text-sm text-gray-600 mb-4">Native mobile applications for iOS and Android built with React Native</p>
+                            <div class="flex flex-wrap justify-center gap-2">
+                                <span class="tag tag-green">iOS</span>
+                                <span class="tag tag-green">Android</span>
+                                <span class="tag tag-green">React Native</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ui-card">
+                        <div class="p-6 text-center">
+                            <div class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-tablet-alt text-purple-600 text-2xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 mb-2">Kiosk Terminals</h3>
+                            <p class="text-sm text-gray-600 mb-4">Dedicated kiosk interfaces for gate operations and public access</p>
+                            <div class="flex flex-wrap justify-center gap-2">
+                                <span class="tag tag-purple">Touch</span>
+                                <span class="tag tag-purple">QR Scanner</span>
+                                <span class="tag tag-purple">NFC</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ui-card">
+                    <div class="p-6">
+                        <h3 class="font-semibold text-gray-900 mb-4">Platform Features</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="p-4 bg-gray-50 rounded-xl">
+                                <h4 class="font-semibold text-gray-900 mb-2">Responsive Design</h4>
+                                <p class="text-sm text-gray-600">Optimized layouts for desktop, tablet, and mobile devices with adaptive UI components</p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-xl">
+                                <h4 class="font-semibold text-gray-900 mb-2">Offline Support</h4>
+                                <p class="text-sm text-gray-600">Progressive Web App (PWA) capabilities with offline data synchronization</p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-xl">
+                                <h4 class="font-semibold text-gray-900 mb-2">Push Notifications</h4>
+                                <p class="text-sm text-gray-600">Real-time alerts and notifications across all platforms</p>
+                            </div>
+                            <div class="p-4 bg-gray-50 rounded-xl">
+                                <h4 class="font-semibold text-gray-900 mb-2">Biometric Auth</h4>
+                                <p class="text-sm text-gray-600">Fingerprint and face recognition support on compatible devices</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security Features -->
+        <section id="security" class="py-20 px-8 bg-gray-50">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="font-display text-3xl font-bold text-gray-900 mb-6">Security Features</h2>
+                <p class="text-gray-600 mb-12 max-w-3xl">MMIS implements enterprise-grade security measures to protect sensitive data, ensure compliance, and maintain system integrity across all operations.</p>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="ui-card">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                                <i class="fas fa-shield-alt text-blue-600"></i>
+                                Authentication & Authorization
+                            </h3>
+                            <ul class="space-y-3 text-sm text-gray-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Multi-factor authentication (MFA) with TOTP support</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Role-based access control (RBAC) with granular permissions</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Single Sign-On (SSO) integration with government identity providers</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Biometric authentication support (fingerprint, face recognition)</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="ui-card">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                                <i class="fas fa-lock text-purple-600"></i>
+                                Data Protection
+                            </h3>
+                            <ul class="space-y-3 text-sm text-gray-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>AES-256 encryption for data at rest and TLS 1.3 for data in transit</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Field-level encryption for sensitive data (NIN, financial information)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Secure key management with HashiCorp Vault</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Regular automated backups with point-in-time recovery</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ui-card">
+                    <div class="p-6">
+                        <h3 class="font-semibold text-gray-900 mb-4">Compliance & Auditing</h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="p-4 bg-blue-50 rounded-xl">
+                                <h4 class="font-semibold text-blue-900 mb-2">Data Protection</h4>
+                                <p class="text-sm text-blue-800">GDPR and Uganda Data Protection Act compliance with data subject rights management</p>
+                            </div>
+                            <div class="p-4 bg-green-50 rounded-xl">
+                                <h4 class="font-semibold text-green-900 mb-2">Financial Compliance</h4>
+                                <p class="text-sm text-green-800">URA integration for VAT reporting and tax compliance with audit trails</p>
+                            </div>
+                            <div class="p-4 bg-purple-50 rounded-xl">
+                                <h4 class="font-semibold text-purple-900 mb-2">Audit Logging</h4>
+                                <p class="text-sm text-purple-800">Comprehensive audit trails for all system activities with tamper-evident logs</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI/ML Features -->
+        <section id="ai-ml" class="py-20 px-8 bg-white">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="font-display text-3xl font-bold text-gray-900 mb-6">AI/ML Features</h2>
+                <p class="text-gray-600 mb-12 max-w-3xl">MMIS leverages artificial intelligence and machine learning to provide intelligent insights, automate operations, and enhance decision-making capabilities.</p>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="ui-card">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                                <i class="fas fa-chart-line text-blue-600"></i>
+                                Predictive Analytics
+                            </h3>
+                            <ul class="space-y-3 text-sm text-gray-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Revenue forecasting with trend analysis and seasonality detection</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Inventory demand prediction to optimize stock levels and reduce waste</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Market performance prediction with growth indicators</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Traffic pattern analysis for optimal market scheduling</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="ui-card">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                                <i class="fas fa-robot text-purple-600"></i>
+                                Intelligent Automation
+                            </h3>
+                            <ul class="space-y-3 text-sm text-gray-600">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Automated invoice processing with OCR and validation</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Smart anomaly detection for fraud prevention and security alerts</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Automated compliance checks with risk scoring</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check-circle text-green-500 mt-1"></i>
+                                    <span>Intelligent routing for supply chain optimization</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ui-card">
+                    <div class="p-6">
+                        <h3 class="font-semibold text-gray-900 mb-4">AI-Powered Insights</h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="p-4 bg-blue-50 rounded-xl">
+                                <h4 class="font-semibold text-blue-900 mb-2">Business Intelligence</h4>
+                                <p class="text-sm text-blue-800">Real-time dashboards with KPI tracking, trend analysis, and performance metrics</p>
+                            </div>
+                            <div class="p-4 bg-green-50 rounded-xl">
+                                <h4 class="font-semibold text-green-900 mb-2">Customer Insights</h4>
+                                <p class="text-sm text-green-800">Behavioral analysis and segmentation for personalized vendor experiences</p>
+                            </div>
+                            <div class="p-4 bg-purple-50 rounded-xl">
+                                <h4 class="font-semibold text-purple-900 mb-2">Operational Intelligence</h4>
+                                <p class="text-sm text-purple-800">Resource optimization recommendations and bottleneck identification</p>
                             </div>
                         </div>
                     </div>
@@ -2256,6 +2858,8 @@
         </section>
 
         <!-- Database Schema -->
+        <!-- Database Schema Section Commented Out - Replaced with ERD Diagrams -->
+        <!--
         <section id="database-schema" class="py-20 px-8 bg-gray-50">
             <div class="max-w-6xl mx-auto">
                 <h2 class="font-display text-3xl font-bold text-gray-900 mb-6">Database Schema</h2>
@@ -2340,6 +2944,74 @@
                                 <p>iot_alerts (id, device_id, alert_type, severity, trigger_value, threshold_value, alert_message, image_path, video_clip_path, status, acknowledged_by, acknowledged_at, resolved_by, resolved_at, created_at)</p>
                                 <p>video_recordings (id, device_id, start_time, end_time, duration, file_path, file_size, format, resolution, frame_rate, quality, events_detected, thumbnail_path, expires_at, is_archived, created_at)</p>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        -->
+
+        <!-- ERD Diagrams Section -->
+        <section id="database-schema" class="py-20 px-8 bg-gray-50">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="font-display text-3xl font-bold text-gray-900 mb-6">Entity Relationship Diagrams (ERD)</h2>
+                <p class="text-gray-600 mb-12 max-w-3xl">Visual representation of the MMIS database structure showing entity relationships and data flow.</p>
+
+                <div class="space-y-12">
+                    <!-- ERD 1 -->
+                    <div class="ui-card">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                                <i class="fas fa-project-diagram text-blue-600"></i>
+                                MMIS Uganda TEVAS ERD - Core System
+                            </h3>
+                            <div class="diagram-container">
+                                <div class="diagram-controls">
+                                    <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                                    <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                                    <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                                </div>
+                                <img src="UML/MMIS%20UGANDA%20TEVAS%20ERD_2.svg" alt="MMIS Uganda TEVAS ERD - Core System" class="w-full h-auto"/>
+                            </div>
+                            <p class="text-sm text-gray-600 mt-4">Comprehensive ERD showing core entity relationships including User Management, Market Operations, Revenue, and Inventory modules.</p>
+                        </div>
+                    </div>
+
+                    <!-- ERD 2 -->
+                    <div class="ui-card">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                                <i class="fas fa-project-diagram text-green-600"></i>
+                                MMIS Uganda TEVAS ERD - Detailed View
+                            </h3>
+                            <div class="diagram-container">
+                                <div class="diagram-controls">
+                                    <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                                    <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                                    <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                                </div>
+                                <img src="UML/MMIS%20UGANDA%20TEVAS%20ERD_Detailed.svg" alt="MMIS Uganda TEVAS ERD - Detailed View" class="w-full h-auto"/>
+                            </div>
+                            <p class="text-sm text-gray-600 mt-4">Detailed view of the database schema with comprehensive entity attributes and relationship cardinalities.</p>
+                        </div>
+                    </div>
+
+                    <!-- ERD 3 -->
+                    <div class="ui-card">
+                        <div class="p-6">
+                            <h3 class="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                                <i class="fas fa-project-diagram text-purple-600"></i>
+                                MMIS Uganda TEVAS ERD - Complete System
+                            </h3>
+                            <div class="diagram-container">
+                                <div class="diagram-controls">
+                                    <button class="zoom-in" title="Zoom In"><i class="fas fa-search-plus"></i></button>
+                                    <button class="zoom-out" title="Zoom Out"><i class="fas fa-search-minus"></i></button>
+                                    <button class="download-btn" title="Download"><i class="fas fa-download"></i></button>
+                                </div>
+                                <img src="UML/MMIS%20UGANDA%20TEVAS%20ERD_NEW.svg" alt="MMIS Uganda TEVAS ERD - Complete System" class="w-full h-auto"/>
+                            </div>
+                            <p class="text-sm text-gray-600 mt-4">Complete system ERD showing all modules and their interconnections in the MMIS platform.</p>
                         </div>
                     </div>
                 </div>
@@ -3285,6 +3957,172 @@
         document.querySelectorAll('.ui-card, .benefit-card').forEach(el => {
             observer.observe(el);
         });
+
+        // Diagram and Image Viewer with Zoom and Download
+        let currentZoom = 100;
+        let currentImage = null;
+
+        function initializeDiagramViewer() {
+            // Initialize all diagram containers
+            document.querySelectorAll('.diagram-container').forEach(container => {
+                const img = container.querySelector('img');
+                const controls = container.querySelector('.diagram-controls');
+
+                if (img && controls) {
+                    // Add click event to open modal
+                    img.addEventListener('click', () => openModal(img.src, img.alt));
+
+                    // Add zoom controls
+                    const zoomInBtn = controls.querySelector('.zoom-in');
+                    const zoomOutBtn = controls.querySelector('.zoom-out');
+                    const downloadBtn = controls.querySelector('.download-btn');
+
+                    if (zoomInBtn) {
+                        zoomInBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            zoomImage(img, 25);
+                        });
+                    }
+
+                    if (zoomOutBtn) {
+                        zoomOutBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            zoomImage(img, -25);
+                        });
+                    }
+
+                    if (downloadBtn) {
+                        downloadBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            downloadImage(img.src, img.alt);
+                        });
+                    }
+                }
+            });
+
+            // Initialize screenshot items
+            document.querySelectorAll('.screenshot-item').forEach(item => {
+                const img = item.querySelector('img');
+                if (img) {
+                    img.addEventListener('click', () => openModal(img.src, img.alt));
+                }
+            });
+        }
+
+        function zoomImage(img, delta) {
+            const currentTransform = img.style.transform || 'scale(1)';
+            const currentScale = parseFloat(currentTransform.replace(/[^0-9.-]/g, '')) || 1;
+            const newScale = Math.max(0.5, Math.min(3, currentScale + (delta / 100)));
+            img.style.transform = `scale(${newScale})`;
+        }
+
+        function openModal(src, alt) {
+            const modal = document.getElementById('diagram-modal');
+            const modalImg = document.getElementById('modal-image');
+            const modalTitle = document.getElementById('modal-title');
+
+            currentImage = src;
+            currentZoom = 100;
+
+            modalImg.src = src;
+            modalImg.style.transform = 'scale(1)';
+            modalTitle.textContent = alt;
+            updateZoomDisplay();
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('diagram-modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            currentImage = null;
+        }
+
+        function zoomModal(delta) {
+            const modalImg = document.getElementById('modal-image');
+            currentZoom = Math.max(50, Math.min(300, currentZoom + delta));
+            modalImg.style.transform = `scale(${currentZoom / 100})`;
+            updateZoomDisplay();
+        }
+
+        function updateZoomDisplay() {
+            const zoomDisplay = document.getElementById('zoom-level');
+            if (zoomDisplay) {
+                zoomDisplay.textContent = `${currentZoom}%`;
+            }
+        }
+
+        function downloadImage(src, alt) {
+            const link = document.createElement('a');
+            link.href = src;
+            link.download = alt || 'image.png';
+            link.target = '_blank';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function downloadModalImage() {
+            if (currentImage) {
+                downloadImage(currentImage, document.getElementById('modal-title').textContent);
+            }
+        }
+
+        // Event listeners for modal
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeDiagramViewer();
+
+            // Close modal on background click
+            document.getElementById('diagram-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'diagram-modal') {
+                    closeModal();
+                }
+            });
+
+            // Close modal on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+
+            // Modal controls
+            document.getElementById('modal-close').addEventListener('click', closeModal);
+            document.getElementById('modal-zoom-in').addEventListener('click', () => zoomModal(25));
+            document.getElementById('modal-zoom-out').addEventListener('click', () => zoomModal(-25));
+            document.getElementById('modal-download').addEventListener('click', downloadModalImage);
+        });
     </script>
+
+    <!-- Diagram Modal -->
+    <div id="diagram-modal" class="diagram-modal">
+        <div class="diagram-modal-content">
+            <div class="diagram-modal-header">
+                <h3 id="modal-title" class="font-semibold text-lg">Diagram Viewer</h3>
+                <button id="modal-close" class="text-white hover:text-gray-200 transition-colors">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="diagram-modal-body">
+                <img id="modal-image" src="" alt="Diagram" />
+            </div>
+            <div class="diagram-modal-footer">
+                <div class="flex items-center gap-4">
+                    <button id="modal-zoom-out" class="btn-secondary">
+                        <i class="fas fa-search-minus"></i>
+                    </button>
+                    <span id="zoom-level" class="zoom-level">100%</span>
+                    <button id="modal-zoom-in" class="btn-secondary">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                </div>
+                <button id="modal-download" class="btn-primary">
+                    <i class="fas fa-download mr-2"></i> Download
+                </button>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
